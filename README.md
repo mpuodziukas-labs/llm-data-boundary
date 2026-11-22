@@ -1,8 +1,8 @@
 # llm-data-boundary
 
-[![CI](https://github.com/mpuodziukas-labs/llm-data-boundary/actions/workflows/ci.yml/badge.svg)](https://github.com/mpuodziukas-labs/llm-data-boundary/actions/workflows/ci.yml)
-
 Proves: a policy-as-code gate that decides, per request, whether text may go to a given LLM provider (ALLOW, REDACT-THEN-ALLOW or DENY), using the provider's recorded attributes (trains on inputs, zero data retention, region, contract, attestation date), and writes a hash-chained evidence record for every decision that a verifier refuses if it is edited, reordered or forged. Verify in 60s: `python3 evaluate.py`
+
+[![CI](https://github.com/mpuodziukas-labs/llm-data-boundary/actions/workflows/ci.yml/badge.svg)](https://github.com/mpuodziukas-labs/llm-data-boundary/actions/workflows/ci.yml)
 
 All data here is synthetic. Engineering evidence, not legal advice, no certification claimed.
 
