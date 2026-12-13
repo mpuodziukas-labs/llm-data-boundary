@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-13
+- feat: add make targets and spec
+
 ## 2026-11-22 | SHA: this commit | docs: Proves line moved to README line 3
 ## 2026-11-18 | SHA: this commit | ci: pin supported Python, run tools from PATH
 ## 2026-11-14 | SHA: c04c38a | merge: main into the GDPR mapping branch

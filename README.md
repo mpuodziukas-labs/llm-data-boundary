@@ -124,3 +124,5 @@ The cases are synthetic and were written for this repo. No language model runs i
 - A valid chain proves the log was not edited after the fact. A truncated tail is only detectable if you keep the last hash and pass `--head`. Anyone with write access who rewrites the whole file consistently defeats it; anchor the head hash somewhere else.
 - Provider ids, dates, thresholds (180 days, regions `us` and `eu`) are policy choices in `boundary.py`, set for this demonstration.
 - Engineering evidence, not legal advice. No certification is claimed against any standard named above.
+
+Requirements: Python 3, pytest
