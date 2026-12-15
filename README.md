@@ -1,6 +1,6 @@
 # llm-data-boundary
 
-Proves: a policy-as-code gate that decides, per request, whether text may go to a given LLM provider (ALLOW, REDACT-THEN-ALLOW or DENY), using the provider's recorded attributes (trains on inputs, zero data retention, region, contract, attestation date), and writes a hash-chained evidence record for every decision that a verifier refuses if it is edited, reordered or forged. Verify in 60s: `python3 evaluate.py`
+Shows: a policy-as-code gate that decides, per request, whether text may go to a given LLM provider (ALLOW, REDACT-THEN-ALLOW or DENY), using the provider's recorded attributes (trains on inputs, zero data retention, region, contract, attestation date), and writes a hash-chained evidence record for every decision that a verifier refuses if it is edited, reordered or forged. Run it in 60s: `python3 evaluate.py`
 
 [![CI](https://github.com/mpuodziukas-labs/llm-data-boundary/actions/workflows/ci.yml/badge.svg)](https://github.com/mpuodziukas-labs/llm-data-boundary/actions/workflows/ci.yml)
 
@@ -94,7 +94,7 @@ These are the author's reading of how each check supports the cited text, not an
 
 `go/` holds a second implementation of the decision point (allow, redact, deny) in Go, standard library only. Package `pdp` exposes `Decide`; `go/cmd/pdp` reads one JSON request on stdin and prints one JSON decision. It is the decision point only and keeps no evidence log.
 
-What parity proves: for every request in the committed corpus, the Go decision, rule, classes, labels, attributes and redacted payload are byte-identical to what `boundary.py` returns, compared as canonical JSON (sorted keys, compact separators, ASCII escapes). The corpus is `go/testdata/parity.jsonl`, written by `go/tools/gen_parity.py` from a fixed seed, so it can be regenerated and diffed. It covers all 14 rules, including rejected input. A second corpus, `go/testdata/normalize.jsonl`, checks the Unicode normalization step on its own. Python's regex and normalization behavior is reimplemented by hand (Unicode digits, spaces and word boundaries, lookaround, backtracking, NFKC from generated tables, and `json.loads` rules such as duplicate keys and the 4300-digit integer limit). Parity shows the two agree on those inputs. It does not show they agree on inputs outside the corpus.
+What parity shows: for every request in the committed corpus, the Go decision, rule, classes, labels, attributes and redacted payload are byte-identical to what `boundary.py` returns, compared as canonical JSON (sorted keys, compact separators, ASCII escapes). The corpus is `go/testdata/parity.jsonl`, written by `go/tools/gen_parity.py` from a fixed seed, so it can be regenerated and diffed. It covers all 14 rules, including rejected input. A second corpus, `go/testdata/normalize.jsonl`, checks the Unicode normalization step on its own. Python's regex and normalization behavior is reimplemented by hand (Unicode digits, spaces and word boundaries, lookaround, backtracking, NFKC from generated tables, and `json.loads` rules such as duplicate keys and the 4300-digit integer limit). Parity shows the two agree on those inputs. It does not show they agree on inputs outside the corpus.
 
 ```
 cd go && go vet ./... && go test ./... -count=1
@@ -121,7 +121,7 @@ The cases are synthetic and were written for this repo. No language model runs i
 - Pattern matching finds shapes, not meaning. A secret in an unfamiliar format or a name in prose is not detected. Redaction lowers exposure; it is not anonymization.
 - Text is normalized (NFKC, then Unicode format characters such as zero-width space, joiners, word joiner, byte order mark and soft hyphen are stripped) before matching, so redaction output is built from the normalized text; other evasions are not caught: spelled-out digits, a combining mark inside the number (for example U+0335), or a number split across a line break.
 - The registry is trusted input. The gate checks that an attestation is recent and complete; it does not check that the attestation is true.
-- A valid chain proves the log was not edited after the fact. A truncated tail is only detectable if you keep the last hash and pass `--head`. Anyone with write access who rewrites the whole file consistently defeats it; anchor the head hash somewhere else.
+- A valid chain shows the log was not edited after the fact. A truncated tail is only detectable if you keep the last hash and pass `--head`. Anyone with write access who rewrites the whole file consistently defeats it; anchor the head hash somewhere else.
 - Provider ids, dates, thresholds (180 days, regions `us` and `eu`) are policy choices in `boundary.py`, set for this demonstration.
 - Engineering evidence, not legal advice. No certification is claimed against any standard named above.
 
