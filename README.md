@@ -12,6 +12,12 @@ All data here is synthetic. Engineering evidence, not legal advice, no certifica
 
 This repository makes the sentence executable. A request (provider id, payload, labels, app) is classified, checked against a provider registry, and decided by an ordered rule list. The first matching rule wins and its id is written to an append-only log. Anything unknown, stale, contradictory or malformed is DENY.
 
+## Quickstart
+
+```sh
+make test
+```
+
 ## Run it (60s)
 
 Standard library Python 3 only (3.9 or later). No network. No install.
